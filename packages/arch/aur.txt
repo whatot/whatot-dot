@@ -2,3 +2,4 @@ nautilus-nutstore
 openspec
 qqmusic-bin
 wechat-bin
+t3code-nightly-bin

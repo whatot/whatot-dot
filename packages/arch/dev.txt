@@ -27,7 +27,6 @@ pre-commit
 protobuf
 ruff
 sccache
-t3code-nightly-bin
 tokei
 tree-sitter-cli
 typst
