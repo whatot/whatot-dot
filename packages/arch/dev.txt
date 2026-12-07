@@ -1,6 +1,7 @@
 aliyun-cli
 aws-cli
 cc-switch
+cloudflared
 cmake
 crun
 d2
