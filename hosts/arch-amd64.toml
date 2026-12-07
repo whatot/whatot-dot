@@ -3,7 +3,7 @@ os = "arch"
 arch = "amd64"
 
 packages = ["base", "desktop", "dev"]
-devtools = ["rust-system"]
+devtools = ["rust-toolchain", "rust-tools", "go-tools"]
 
 [vim]
 profile = "minimal"
