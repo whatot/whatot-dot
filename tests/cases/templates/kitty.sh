@@ -51,7 +51,11 @@ case_platform_specific_settings_follow_rendering_os() {
 case_macos_host_keeps_platform_specific_settings() {
   local output
 
-  output="$(dotfiles_tmpl_render "${TEMPLATE_PATH}" "${ROOT_DIR}/hosts/macos-arm64.toml")"
+  output="$(dotfiles_check_run_tool chezmoi execute-template \
+    --source "${ROOT_DIR}" \
+    --override-data '{"chezmoi":{"os":"darwin"}}' \
+    --override-data-file "${ROOT_DIR}/hosts/macos-arm64.toml" \
+    --file "${TEMPLATE_PATH}")"
   dotfiles_tmpl_assert_contains "${output}" 'macos_titlebar_color background'
   dotfiles_tmpl_assert_contains "${output}" 'macos_option_as_alt both'
 }

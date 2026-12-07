@@ -212,7 +212,7 @@ validate_skill() {
     failed=1
   fi
 
-  if ! tail -n "+$((end_line + 1))" "${skill_file}" | grep -Eq '^# '; then
+  if ! grep -Eq '^# ' < <(tail -n "+$((end_line + 1))" "${skill_file}"); then
     printf 'ERROR: %s missing body H1 heading\n' "${skill_file}" >&2
     failed=1
   fi

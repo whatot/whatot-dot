@@ -91,6 +91,7 @@ check_platform_ignored_paths() {
 
   macos_managed="$(dotfiles_check_run_tool chezmoi managed \
     --source "${ROOT_DIR}" \
+    --override-data '{"chezmoi":{"os":"darwin"}}' \
     --override-data-file "${ROOT_DIR}/hosts/macos-arm64.toml" \
     --path-style relative)"
   if ! printf '%s\n' "${macos_managed}" | grep -Fx '.config/clash-verge/direct-rules.js' >/dev/null; then
