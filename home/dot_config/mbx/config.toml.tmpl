@@ -3,7 +3,11 @@
 
 [gc]
 # One budget for the shared store, managed targets, and incremental state.
+{{- if eq .chezmoi.os "darwin" }}
 max_total_size = "100GiB"
+{{- else }}
+max_total_size = "200GiB"
+{{- end }}
 
 [target]
 # Agent and scratch worktrees go first when targets exceed the budget.
