@@ -1,9 +1,9 @@
 # Repository workflow tools only. Keep this focused on the tools required by
 # this repo's own checks and task entrypoints in addition to global defaults.
 [tools]
-dprint = "0.66.1"
+dprint = "0.67.1"
 # prek runs this repo's pre-commit-compatible hooks faster than pre-commit.
-prek = "0.6.0"
+prek = "0.6.1"
 shellcheck = "0.12.0"
 shfmt = "3.15.0"
 
