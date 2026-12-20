@@ -1,6 +1,7 @@
 brew "aliyun-cli"
 brew "awscli"
 brew "wrangler"
+brew "cloudflare-cli"
 brew "cmake"
 brew "d2"
 brew "difftastic"
