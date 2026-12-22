@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+# Qoder appends private patterns to this global ignore file. Preserve those
+# destination-owned rules while keeping the repository-owned baseline below.
+awk '
+BEGIN {
+  has_ds_store = 0
+}
+
+$0 == ".DS_Store" {
+  has_ds_store = 1
+}
+
+{
+  print
+}
+
+END {
+  if (!has_ds_store) {
+    print ".DS_Store"
+  }
+}
+'
