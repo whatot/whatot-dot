@@ -103,13 +103,13 @@ NSH skills 只补充框架知识，不替代全局 `rust-code`、`test-behavior`
 
 ## 已启用 Skill
 
-| Skill           | 用途                                             | 触发词                                       | 审查重点                                     |
-| --------------- | ------------------------------------------------ | -------------------------------------------- | -------------------------------------------- |
-| `diagram-code`  | 生成、维护和审查可编辑的图表源代码与仓库文档图。 | Mermaid、D2、PlantUML、DOT、图表源码、文档图 | 保持可编辑、可追溯；区分图片生成与交互演示。 |
-| `simplify-code` | 以消费者、所有权和验证证据安全化简代码库。       | 代码化简、熵回收、删代码、清理冗余、收敛抽象 | 不把静态扫描结果直接当作删除证明。           |
-| `test-behavior` | 选择独有行为验证，落实真实 E2E、隔离和工件。     | 写测试、回归测试、E2E、Mock、测试膨胀        | 不为没有行为盲区的修改增加测试。             |
-| `design-ui`     | 简化产品 UI、状态与实现，并验收运行中的界面。    | 界面、UI/UX、页面布局、视觉打磨、交互重构    | 保护原有能力，取得当前视觉和交互证据。       |
-| `rust-code`     | 统一 Rust 实现、审查、移植与 Clippy 接入判断。   | Rust、crate、所有权、异步、Rust 审查、Clippy | 遵循项目框架与执行入口，不制造多余抽象。     |
+| Skill           | 用途                                                         | 触发词                                       | 审查重点                                               |
+| --------------- | ------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------ |
+| `diagram-code`  | 生成、维护和审查可编辑的图表源代码与仓库文档图。             | Mermaid、D2、PlantUML、DOT、图表源码、文档图 | 保持可编辑、可追溯；区分图片生成与交互演示。           |
+| `simplify-code` | 以消费者、所有权和验证证据安全化简代码库。                   | 代码化简、熵回收、删代码、清理冗余、收敛抽象 | 不把静态扫描结果直接当作删除证明。                     |
+| `test-behavior` | 选择独有行为验证，落实真实 E2E、隔离和工件。                 | 写测试、回归测试、E2E、Mock、测试膨胀        | 不为没有行为盲区的修改增加测试。                       |
+| `design-ui`     | 先建立或修复 UI 体系，再处理页面、状态、视觉诊断与运行验收。 | 界面、UI/UX、页面布局、视觉打磨、交互重构    | 保护原有能力，按需加载 reference，确认体系和页面证据。 |
+| `rust-code`     | 统一 Rust 实现、审查、移植与 Clippy 接入判断。               | Rust、crate、所有权、异步、Rust 审查、Clippy | 遵循项目框架与执行入口，不制造多余抽象。               |
 
 ## 试用中 Skill
 
@@ -134,6 +134,12 @@ NSH skills 只补充框架知识，不替代全局 `rust-code`、`test-behavior`
   可吸收点：SKILL.md 与 references 的加载边界、frontmatter 和 shell 安全校验、
   systematic debugging / code review 的证据链和分级思路。
   不直接导入：它是产品化插件，包含大量 agents、转换器、团队服务集成和发布流程。
+- [`github.com/s0xDk/refactoring-ui-skill`](https://github.com/s0xDk/refactoring-ui-skill)
+  已纳入 `design-ui` 的基准体系：采用其固定间距、字号、字重、颜色阶、语义角色、五级 elevation、圆角、透明度和对比度边界，并保留改造成项目主题层的入口。
+  不直接导入：Claude 之外的仓库脚本、整套书籍原文和项目无关的发布约定。
+- [`github.com/LovroPodobnik/refactoring-ui-skill`](https://github.com/LovroPodobnik/refactoring-ui-skill)
+  已纳入 `design-ui` 的体系工作流和细项参考：feature-first、先定义系统再细化页面，以及按层级/布局/文字/颜色/深度拆分的按需参考结构。
+  不直接导入：Claude slash commands、demo 页面、命令文件和仓库特定的自动化约定。
 - [`github.com/tt-a1i/archify`](https://github.com/tt-a1i/archify)
   可吸收点：先选 diagram mode、以 JSON IR 表达图、schema 校验、renderer
   错误驱动布局修正，以及 Mermaid 只作为输入方言的思路。
