@@ -1,0 +1,4 @@
+.DS_Store
+# Qoder-generated local files
+AGENTS.local.md
+*.local.md
