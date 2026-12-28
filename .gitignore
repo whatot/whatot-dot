@@ -8,3 +8,4 @@
 *.elc
 .DS_Store
 .cache/
+/.codex-attachments/
