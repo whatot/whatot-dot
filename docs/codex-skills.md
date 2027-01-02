@@ -103,13 +103,14 @@ NSH skills 只补充框架知识，不替代全局 `rust-code`、`test-behavior`
 
 ## 已启用 Skill
 
-| Skill           | 用途                                                         | 触发词                                       | 审查重点                                               |
-| --------------- | ------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------ |
-| `diagram-code`  | 生成、维护和审查可编辑的图表源代码与仓库文档图。             | Mermaid、D2、PlantUML、DOT、图表源码、文档图 | 保持可编辑、可追溯；区分图片生成与交互演示。           |
-| `simplify-code` | 以消费者、所有权和验证证据安全化简代码库。                   | 代码化简、熵回收、删代码、清理冗余、收敛抽象 | 不把静态扫描结果直接当作删除证明。                     |
-| `test-behavior` | 选择独有行为验证，落实真实 E2E、隔离和工件。                 | 写测试、回归测试、E2E、Mock、测试膨胀        | 不为没有行为盲区的修改增加测试。                       |
-| `design-ui`     | 先建立或修复 UI 体系，再处理页面、状态、视觉诊断与运行验收。 | 界面、UI/UX、页面布局、视觉打磨、交互重构    | 保护原有能力，按需加载 reference，确认体系和页面证据。 |
-| `rust-code`     | 统一 Rust 实现、审查、移植与 Clippy 接入判断。               | Rust、crate、所有权、异步、Rust 审查、Clippy | 遵循项目框架与执行入口，不制造多余抽象。               |
+| Skill                  | 用途                                                         | 触发词                                       | 审查重点                                               |
+| ---------------------- | ------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------ |
+| `engineering-workflow` | 按工程意图拆解大任务，组织依赖、交接与整体验收。             | 任务拆分、跨仓协作、需求纠偏、上下文恢复     | 单项能独立理解，整体不遗漏约束、授权边界和验收。       |
+| `diagram-code`         | 生成、维护和审查可编辑的图表源代码与仓库文档图。             | Mermaid、D2、PlantUML、DOT、图表源码、文档图 | 保持可编辑、可追溯；区分图片生成与交互演示。           |
+| `simplify-code`        | 以消费者、所有权和验证证据安全化简代码库。                   | 代码化简、熵回收、删代码、清理冗余、收敛抽象 | 不把静态扫描结果直接当作删除证明。                     |
+| `test-behavior`        | 选择独有行为验证，落实真实 E2E、隔离和工件。                 | 写测试、回归测试、E2E、Mock、测试膨胀        | 不为没有行为盲区的修改增加测试。                       |
+| `design-ui`            | 先建立或修复 UI 体系，再处理页面、状态、视觉诊断与运行验收。 | 界面、UI/UX、页面布局、视觉打磨、交互重构    | 保护原有能力，按需加载 reference，确认体系和页面证据。 |
+| `rust-code`            | 统一 Rust 实现、审查、移植与 Clippy 接入判断。               | Rust、crate、所有权、异步、Rust 审查、Clippy | 遵循项目框架与执行入口，不制造多余抽象。               |
 
 ## 试用中 Skill
 
@@ -117,6 +118,9 @@ NSH skills 只补充框架知识，不替代全局 `rust-code`、`test-behavior`
 
 ## 参考来源
 
+- [`tisonkun/skills · intention-group`](https://github.com/tisonkun/skills/blob/e6a0890278835678f44db55374c824fe37257759/skills/intention-group/SKILL.md)
+  吸收按独立工程意图组织变更和审阅的思路。`engineering-workflow` 将它前移到任务拆解，
+  加入清单、树与依赖图、单项上下文和跨轮纠偏。提交边界另看验证和回滚条件，不强制每组一次提交。
 - [`github.com/wshobson/agents`](https://github.com/wshobson/agents)
   可吸收点：大型多 harness 插件市场；adapter 设计、skill 目录、校验和评估思路。
   不直接导入：对个人全局集合来说太重，只适合作为参考库。
@@ -185,6 +189,9 @@ NSH skills 只补充框架知识，不替代全局 `rust-code`、`test-behavior`
 
 ## 质量约束的使用与维护
 
+[工程任务中控](engineering-workflow.md)（`$engineering-workflow`）协调多目标、跨边界或高风险工程工作，
+也用于纠偏和交接。中控沿用现有规划，不替代专项判断或新增授权。
+
 全局 `AGENTS.md` 只保留共性方向和读取入口：测试相关决策读取 `test-behavior`，
 产品界面任务读取 `design-ui`，Rust 实现/修改/审查读取 `rust-code`。
 指令冲突处理也由全局 `AGENTS.md` 持有，不用“更严格”代替优先级与适用范围判断。
@@ -220,7 +227,8 @@ Rust 的 Clippy 接入遵循“全局准备判断，项目启用配置”：新�
 
 ```bash
 scripts/chezmoi apply --recursive --error-on-conflict --no-tty \
-  "$HOME/.codex/AGENTS.md" "$HOME/.agents/skills/test-behavior" \
+  "$HOME/.codex/AGENTS.md" "$HOME/.agents/skills/engineering-workflow" \
+  "$HOME/.agents/skills/test-behavior" \
   "$HOME/.agents/skills/design-ui" "$HOME/.agents/skills/rust-code"
 ```
 

@@ -4,6 +4,12 @@
 - Put repository-specific rules in each repo's `AGENTS.md`.
 - Put reusable task behavior in `~/.agents/skills`.
 - Use local Codex skills when a task matches their description.
+- Preserve explicit requirements, corrections, exclusions, and acceptance
+  criteria across turns. A summary is a pointer, not a replacement for the source.
+- Read `~/.agents/skills/engineering-workflow/SKILL.md` for multi-part,
+  cross-boundary, or high-risk engineering work, and when engineering requirements
+  change or work resumes after compaction or handoff. Recheck the original
+  constraints and current evidence before resuming a plan or declaring success.
 - Resolve conflicts by instruction priority and scope, not by which rule sounds
   stricter. State the concrete conflict and affected behavior; ask only when the
   applicable instructions leave a decision unresolved.
